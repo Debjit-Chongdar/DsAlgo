@@ -1,3 +1,47 @@
 notify() -> Belongs to object,
 wait() -> Belongs to object, release lock, must be synchronized, notify can resume
 sleep() -> Belongs to Thread, lock not release, not nessesary to be sync, for specific time, notify wont resume
+
+new Thread(new FutureTask<>(new CallableIMPL())).start();
+Future<> f = new FutureTask<>(...);
+f.get() return the value
+
+ExecutorService service = Executors.newFixedThreadPool(10);
+ForkJoinPool service = new ForkJoinPool(10);
+ExecutorService service = Executors.newVirtualThreadPerTaskExecutor();
+
+Runnable Ex: service.submit(() -> { System.out.println(Thread.currentThread().getName()); });
+Callable Ex: Future<Integer> future = service.submit(() -> {return new Random().nextInt(9);});
+ListCallable:
+        List<Callable<String>> callableList = list.stream()
+        .map(i -> (Callable<String>)() -> { return "test "+i;}).collect(Collectors.toList());
+        List<Future<Integer>> futureList = service.invokeAll(callableList);
+
+Executors.newFixedThreadPool() -> use LinkedBlockingQueue to store the task,
+        When we submit 1000 tasks in executor, it will store all the tasks in BlockingQueue(thread safe queue)
+        Threads will keep fetching the task from the queue and executing those
+Executors.newCachedThreadPool() -> use SynchronousQueue to store the task,
+        only single task it will store and look for available/free thread to execute
+        if not available then create a new thread.
+Executors.newScheduledThreadPool() -> use DelayedWorkQueue to store the task,
+        service.scheduleAtFixedRate -> all tasks will schedule after x seconds
+        service.scheduleAtFixedDelay -> each task execute with x seconds interval after previous task completed
+Executors.newSingleThreadExecutor() -> use LinkedBlockingQueue to store the task,
+        same like newFixedThreadPool but it will have a single thread always to execute tasks.
+
+executorService.shutdown(); -> initiate shutdown, will complete all queued tasks but no more submit accepted, throw RejectionExecutionException if submitted
+executorService.isShutdown(); -> is shutdown initiated or not
+executorService.isTerminated(); -> is all submitted tasks completed or is shutdown completed
+executorService.awaitTermination(10, TimeUnit.SECONDS);
+List<Runnable> queuedTask = executorService.shutdownNow(); return all queued tasks not yet initiated and terminate once initiated/running task completed
+
+ExecutorService vs ForkJoinPool:
+    FixedThreadPool:
+        Thread 1 executes Task A.
+        Thread 2 executes Task B.
+        Remaining submitted tasks wait in the shared queue.
+
+    ForkJoinPool:
+        Thread 1 executes Task A, which creates subtasks A1 and A2.
+        Thread 2 executes Task B and finishes.
+        Thread 2 can steal a pending subtask from Thread 1's work queue.

@@ -14,18 +14,18 @@ DataBases :
 Consistency vs Availability:
     - Data Consistency and it's Level (Eventual, Qurum)
     - Isolation and it's Level  (UnCommited, need commited, repetable need)
-    - CAP Theorem
+    - CAP Theorem (Partition Tolarance)
 
 Cache:
     - Redis, Memcached, EhCache
     - Write policies: write back, through, around
     - Replacement Policies: LFU, LRU, Segment LRU
-    - CDN
+    - CDN (Content Delivery Network)
 
 Networking:
     - TCP (Transmission control protocol)
     - UDP (User datagram protocol)
-    - http & https
+    - http & https (HyperText Transfer Protocol Secure)
     - FTP (not secured, no encryption)
     - SMTP / IMAP (send/receive mail)
     - Web Socket (client to server & server to client)
@@ -44,7 +44,7 @@ Load Balencer:
     - Load balancing Algo (Stateful vs Stateless)
     - Consistent Hasing
     - Proxi vs Revers Proxi
-    - Rate Limiting (Token bucket, Licky bucket, )
+    - Rate Limiting (Token bucket, Licky bucket, fixed window, sliding window)
 
 Monoliths vs Microservices:
     - Why Microservices ??

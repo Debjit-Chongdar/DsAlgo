@@ -10,32 +10,32 @@ public class TopicExample {
     private final int max_size = 3;
 
     public void producer(String str){
-        System.out.println("thread id producer = "+ Thread.currentThread().threadId());
         synchronized (topic){
             while (topic.size() == max_size){
                 try {
+                    System.out.println("topic is full waiting for consumer to consume");
                     topic.wait();
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
             }
-            System.out.println("thread id producer available = "+ Thread.currentThread().threadId());
+            System.out.println("Produced = "+ str);
             topic.offer(str);
             topic.notify();
         }
     }
 
     public String consumer(){
-        System.out.println("thread id consumer = "+ Thread.currentThread().threadId());
         synchronized (topic){
             while (topic.isEmpty()){
                 try {
+                    System.out.println("topic is empty, consumer waiting");
                     topic.wait();
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
             }
-            System.out.println("thread id consumer available = "+ Thread.currentThread().threadId());
+            System.out.println("consume = "+ topic.peek());
             String str = topic.poll();
             topic.notify();
             return str;

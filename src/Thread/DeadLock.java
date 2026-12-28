@@ -39,9 +39,35 @@ public class DeadLock {
         }.start();
     }
 
+    public void deadlock(){
+        new Thread(() ->{
+            synchronized(s1){
+                System.out.println(s1+" lock1");
+                try{
+                    Thread.sleep(200);
+                } catch (InterruptedException e) {}
+                synchronized (s2){
+                    System.out.println(s2+" lock1");
+                }
+            }
+        }).start();
+        new  Thread(() ->{
+            synchronized(s2){
+                System.out.println(s2+" lock2");
+                try{
+                    Thread.sleep(200);
+                } catch (InterruptedException e) {}
+                synchronized (s1){
+                    System.out.println(s1+" lock2");
+                }
+            }
+        }).start();
+    }
+
     public static void main(String[] args) {
         DeadLock deadLock = new DeadLock();
-        deadLock.method_1();
-        deadLock.method_2();
+        /*deadLock.method_1();
+        deadLock.method_2();*/
+        deadLock.deadlock();
     }
 }
